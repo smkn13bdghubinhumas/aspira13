@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aspira 13 — SMKN 13 Bandung</title>
+<style>
+:root {
+ --site-primary:#174C43;
+ --site-on-primary:#FFFFFF;
+ --site-secondary:#E3F0E9;
+ --site-on-secondary:#173B34;
+ --site-background:#F5F8F5;
+ --site-on-background:#172A25;
+ --site-font-body:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+ --site-font-heading:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+ --site-heading-scale:1;
+ --site-spacing-scale:1;
+ --site-radius-scale:1;
+ --site-decoration-opacity:1;
+ --surface:light-dark(#FFFFFF,#1D2926);
+ --surface-soft:light-dark(#EDF4EF,#253732);
+ --text-muted:light-dark(#63746D,#B1C1BA);
+ --line:light-dark(#DCE6DF,#3B4B45);
+ --green:#28765F;
+ --amber:#B77A20;
+ --blue:#3C6FC1;
+ --red:#B94B4B;
+}
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;font-family:var(--site-font-body);color:var(--site-on-background);background:var(--site-background)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+#app{min-height:100vh;background-color:var(--site-background);color:var(--site-on-background);border-radius:0}
+header{background:var(--site-primary);color:var(--site-on-primary);padding:calc(22px * var(--site-spacing-scale)) max(22px,calc((100vw - 1180px)/2))}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;background:#FFFFFF22;display:grid;place-items:center;font-weight:900;font-size:20px;border:1px solid #FFFFFF55}
+.brand h1{font-size:calc(22px * var(--site-heading-scale));margin:0;letter-spacing:-.5px}
+.brand p{margin:3px 0 0;color:#D7E8E0;font-size:13px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface);color:var(--site-on-background);font-weight:650;font-size:13px}
+.btn.primary{background:var(--site-primary);color:var(--site-on-primary);border-color:var(--site-primary)}
+.btn.light{background:#FFFFFF16;color:white;border-color:#FFFFFF55}
+.btn.small{padding:7px 10px;font-size:12px}
+main{max-width:1180px;margin:auto;padding:28px 22px 60px}
+.hero{display:grid;grid-template-columns:1.4fr .8fr;gap:18px;margin-bottom:24px}
+.hero-copy{background:var(--site-secondary);color:var(--site-on-secondary);border-radius:calc(20px * var(--site-radius-scale));padding:28px;position:relative;overflow:hidden}
+.hero-copy:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-55px;bottom:-80px;background:#7BAE9228;opacity:var(--site-decoration-opacity)}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.7px;font-weight:800}
+.hero h2{font-size:calc(32px * var(--site-heading-scale));line-height:1.12;letter-spacing:-1.1px;margin:12px 0}
+.hero p{line-height:1.6;margin:0;max-width:560px}
+.hero-side{background:var(--surface);border:1px solid var(--line);border-radius:calc(20px * var(--site-radius-scale));padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.hero-side h3{margin:0 0 8px;font-size:16px}
+.hero-side p{font-size:13px;color:var(--text-muted);line-height:1.5}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 10px;background:var(--surface-soft);font-size:11px;font-weight:750}
+.tabs{display:flex;gap:7px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow:auto}
+.tab{border:0;background:transparent;color:var(--text-muted);padding:13px 15px;font-weight:750;white-space:nowrap;border-bottom:3px solid transparent}
+.tab.active{color:var(--site-primary);border-bottom-color:var(--site-primary)}
+body:has(#app) .tab.active{color:light-dark(#174C43,#9DD8BE);border-bottom-color:light-dark(#174C43,#9DD8BE)}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:0 0 16px;flex-wrap:wrap}
+.section-head h2{font-size:calc(23px * var(--site-heading-scale));letter-spacing:-.5px;margin:0}
+.section-head p{margin:5px 0 0;color:var(--text-muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:calc(16px * var(--site-radius-scale));padding:18px}
+.stat-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted);gap:8px}
+.stat-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface-soft);color:var(--site-primary);font-weight:900}
+.stat strong{display:block;font-size:30px;letter-spacing:-1px;margin:12px 0 4px}
+.stat small{font-size:12px;color:var(--text-muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:calc(16px * var(--site-radius-scale));padding:21px;margin-bottom:18px}
+.panel h3{margin:0 0 5px;font-size:16px}
+.panel-sub{font-size:12px;color:var(--text-muted);margin:0 0 20px}
+.dashboard-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.bar-row{display:grid;grid-template-columns:140px 1fr 30px;gap:12px;align-items:center;margin:16px 0;font-size:12px}
+.bar-track{height:9px;border-radius:99px;background:var(--surface-soft);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:var(--green)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-muted);margin-top:15px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.ring-wrap{display:flex;align-items:center;justify-content:center;gap:24px;padding:12px 0}
+.ring{width:138px;height:138px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) 0 45%,var(--amber) 45% 72%,var(--blue) 72% 100%);position:relative}
+.ring:after{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--surface)}
+.ring-center{position:relative;z-index:1;text-align:center}
+.ring-center strong{font-size:28px;display:block}
+.ring-center span{font-size:11px;color:var(--text-muted)}
+.legend-list{display:grid;gap:13px;font-size:12px}
+.legend-list b{display:block;font-size:17px;margin-top:2px}
+.form-layout{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:750}
+.field input,.field select,.field textarea,.search-input{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:var(--site-background);color:var(--site-on-background);outline:none}
+.field input:focus,.field select:focus,.field textarea:focus,.search-input:focus{border-color:var(--green);box-shadow:0 0 0 3px #28765F1C}
+.field textarea{min-height:110px;resize:vertical;line-height:1.5}
+.hint{font-size:11px;color:var(--text-muted);line-height:1.45}
+.form-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.track-box{background:var(--surface-soft);border-radius:12px;padding:16px;margin-top:18px}
+.track-box h4{margin:0 0 8px}
+.track-box p{font-size:12px;margin:0;color:var(--text-muted)}
+.steps{display:flex;gap:6px;margin-top:14px}
+.step{height:5px;border-radius:9px;flex:1;background:var(--line)}
+.step.done{background:var(--green)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.filters select,.filters input{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--site-on-background)}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}
+th,td{text-align:left;padding:13px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);font-weight:800}
+.status{display:inline-flex;padding:5px 8px;border-radius:99px;font-size:10px;font-weight:800;white-space:nowrap}
+.status.new{background:#DCE9FF;color:#2857A0}.status.process{background:#FFF0D5;color:#8C5A0A}.status.done{background:#DDF4E5;color:#216642}
+.muted{color:var(--text-muted)}
+.empty{padding:30px;text-align:center;color:var(--text-muted);font-size:13px}
+.hidden{display:none!important}
+.note{font-size:12px;color:var(--text-muted);line-height:1.6}
+.notice{border:1px solid #E5C98C;background:light-dark(#FFF7E6,#3A3020);color:light-dark(#765012,#F2D9A4);border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.5;margin-bottom:16px}
+footer{max-width:1180px;margin:auto;padding:0 22px 30px;color:var(--text-muted);font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modal-backdrop{position:fixed;inset:0;background:#061D18A8;display:grid;place-items:center;padding:18px;z-index:10}
+.modal{background:var(--surface);color:var(--site-on-background);width:min(440px,100%);padding:25px;border-radius:18px;border:1px solid var(--line)}
+.modal h3{margin:0 0 8px}.modal p{font-size:13px;color:var(--text-muted);line-height:1.5}
+.modal .field{margin:13px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--site-primary);color:white;padding:12px 18px;border-radius:12px;box-shadow:0 8px 30px #0002;z-index:20;font-size:13px;max-width:90%;text-align:center}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-layout{grid-template-columns:1fr}.hero h2{font-size:28px}.form-layout{grid-template-columns:1fr}.field.full{grid-column:auto}.bar-row{grid-template-columns:115px 1fr 25px}}
+@media(max-width:460px){main{padding:20px 14px 40px}.grid{gap:8px}.stat{padding:13px}.stat strong{font-size:26px}.ring-wrap{gap:15px;flex-wrap:wrap}.hero-copy{padding:22px}.section-head h2{font-size:21px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="topline">
+  <div class="brand"><div class="logo">A13</div><div><h1>Aspira 13</h1><p>Ruang aspirasi warga SMKN 13 Bandung</p></div></div>
+  <div class="header-actions"><button class="btn light" id="shareBtn">↗ Bagikan aplikasi</button><button class="btn light" id="adminBtn">♙ Masuk admin</button></div>
+ </div>
+</header>
+<main>
+ <section class="hero">
+  <div class="hero-copy"><div class="eyebrow">Dengar • Tindak lanjuti • Tumbuh bersama</div><h2>Suara Anda berarti<br>untuk sekolah kita.</h2><p>Sampaikan aspirasi, masukan, atau saran untuk SMKN 13 Bandung. Pantau perkembangan tindak lanjutnya dengan kode pelacakan pribadi.</p></div>
+  <div class="hero-side"><div><span class="pill">● Terbuka untuk warga sekolah</span><h3 style="margin-top:16px">Satu ruang, banyak perbaikan.</h3><p>Guru dan tenaga kependidikan, siswa, serta orang tua dapat menyampaikan aspirasi tanpa membuat akun.</p></div><button class="btn primary" id="startBtn">Sampaikan aspirasi <span aria-hidden="true">→</span></button></div>
+ </section>
+ <nav class="tabs" aria-label="Navigasi utama">
+  <button class="tab active" data-tab="dashboard">Ringkasan</button><button class="tab" data-tab="submit">Kirim aspirasi</button><button class="tab" data-tab="track">Lacak aspirasi</button><button class="tab hidden" data-tab="admin" id="adminTab">Panel admin</button>
+ </nav>
+ <section id="dashboard">
+  <div class="section-head"><div><h2>Ringkasan aspirasi</h2><p>Gambaran umum untuk membantu sekolah menentukan prioritas.</p></div><span class="pill">Data contoh / demo</span></div>
+  <div class="grid">
+   <div class="stat"><div class="stat-top">Total aspirasi <span class="stat-icon">≋</span></div><strong id="totalStat">128</strong><small>Seluruh aspirasi yang tercatat</small></div>
+   <div class="stat"><div class="stat-top">Dalam proses <span class="stat-icon">◷</span></div><strong id="processStat">37</strong><small>Menunggu atau ditindaklanjuti</small></div>
+   <div class="stat"><div class="stat-top">Terselesaikan <span class="stat-icon">✓</span></div><strong id="doneStat">76</strong><small>Aspirasi dengan status selesai</small></div>
+   <div class="stat"><div class="stat-top">Perlu ditinjau <span class="stat-icon">◎</span></div><strong id="newStat">15</strong><small>Aspirasi baru masuk</small></div>
+  </div>
+  <div class="dashboard-layout">
+   <div class="panel"><h3>Aspirasi per divisi</h3><p class="panel-sub">Jumlah aspirasi yang diterima tiap unit</p><div id="divisionBars"></div><div class="legend"><span><i class="dot" style="background:var(--green)"></i>Jumlah aspirasi</span></div></div>
+   <div class="panel"><h3>Status tindak lanjut</h3><p class="panel-sub">Distribusi status seluruh aspirasi</p><div class="ring-wrap"><div class="ring"><div class="ring-center"><strong id="ringTotal">128</strong><span>aspirasi</span></div></div><div class="legend-list"><div><span><i class="dot" style="background:var(--green)"></i>Selesai</span><b id="legendDone">76</b></div><div><span><i class="dot" style="background:var(--amber)"></i>Dalam proses</span><b id="legendProcess">37</b></div><div><span><i class="dot" style="background:var(--blue)"></i>Baru masuk</span><b id="legendNew">15</b></div></div></div><p class="note">Angka pada tampilan awal adalah data ilustrasi agar sekolah dapat melihat rancangan dashboard. Data aspirasi yang benar akan muncul setelah aplikasi terhubung ke penyimpanan resmi.</p></div>
+  </div>
+  <div class="panel"><h3>Alur penanganan aspirasi</h3><p class="panel-sub">Setiap aspirasi diarahkan ke divisi terkait dan pembaruan status dapat dipantau melalui kode pelacakan.</p><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0"><div><span class="pill">01 · Diterima</span><p class="note">Aspirasi tercatat dan memperoleh kode pelacakan.</p></div><div><span class="pill">02 · Ditindaklanjuti</span><p class="note">Divisi terkait memeriksa, memberi pembaruan, atau meminta klarifikasi.</p></div><div><span class="pill">03 · Selesai</span><p class="note">Hasil tindak lanjut dicatat agar pengirim mengetahui perkembangan.</p></div></div></div>
+ </section>
+ <section id="submit" class="hidden">
+  <div class="section-head"><div><h2>Kirim aspirasi</h2><p>Isi informasi seperlunya. Detail aspirasi bersifat privat.</p></div><span class="pill">Tanpa login</span></div>
+  <div class="notice"><b>Perlindungan privasi:</b> pada rancangan ini, detail aspirasi hanya ditampilkan kepada pengirim setelah kode pelacakan dimasukkan dan kepada admin yang berwenang. Hindari mencantumkan data pribadi sensitif yang tidak diperlukan.</div>
+  <div class="panel">
+   <form id="aspirationForm">
+    <div class="form-layout">
+     <div class="field"><label for="senderType">Saya adalah *</label><select id="senderType" required><option value="">Pilih kategori</option><option>Siswa</option><option>Guru</option><option>Tenaga Kependidikan (TU)</option><option>Orang tua / Wali</option><option>Lainnya</option></select></div>
+     <div class="field"><label for="senderName">Nama lengkap *</label><input id="senderName" required maxlength="100" placeholder="Masukkan nama Anda"></div>
+     <div class="field hidden" id="classField"><label for="senderClass">Kelas *</label><input id="senderClass" maxlength="30" placeholder="Contoh: XI KA 2"></div>
+     <div class="field hidden" id="positionField"><label for="senderPosition">Jabatan / unit *</label><input id="senderPosition" maxlength="80" placeholder="Contoh: Guru Kimia Analisis"></div>
+     <div class="field hidden" id="childNameField"><label for="childName">Nama siswa / anak *</label><input id="childName" maxlength="100" placeholder="Nama anak yang bersekolah"></div>
+     <div class="field hidden" id="childClassField"><label for="childClass">Kelas anak *</label><input id="childClass" maxlength="30" placeholder="Contoh: X RPL 1"></div>
+     <div class="field"><label for="division">Tujuan divisi *</label><select id="division" required><option value="">Pilih divisi terkait</option><option>Kurikulum</option><option>Kesiswaan</option><option>Hubin / Humas</option><option>Sarana dan Prasarana</option><option>Tenaga Kependidikan / Tata Usaha</option><option>Bimbingan Konseling (BK)</option><option>Manajemen / Pimpinan Sekolah</option><option>Lainnya / Belum tahu</option></select></div>
+     <div class="field"><label for="topic">Topik aspirasi *</label><select id="topic" required><option value="">Pilih topik</option><option>Pembelajaran dan jadwal</option><option>Fasilitas dan lingkungan</option><option>Kegiatan siswa</option><option>Layanan administrasi</option><option>Praktik kerja / hubungan industri</option><option>Komunikasi sekolah-orang tua</option><option>Kenyamanan dan keamanan</option><option>Lainnya</option></select></div>
+     <div class="field full"><label for="details">Aspirasi / hal yang ingin disampaikan *</label><textarea id="details" required maxlength="4000" placeholder="Ceritakan situasi atau hal yang perlu mendapat perhatian (maks. 4.000 karakter)."></textarea><div class="hint">Mohon sampaikan dengan jelas, santun, dan hindari menyertakan informasi pribadi orang lain yang tidak diperlukan.</div></div>
+     <div class="field full"><label for="solution">Saran solusi (opsional)</label><textarea id="solution" maxlength="2000" placeholder="Menurut Anda, langkah apa yang dapat dilakukan sekolah?"></textarea></div>
+     <div class="field full"><label for="contact">Kontak untuk klarifikasi (opsional)</label><input id="contact" maxlength="120" placeholder="Email atau nomor yang bisa dihubungi (opsional)"><div class="hint">Hanya isi jika bersedia dihubungi. Kontak bukan bagian dari tampilan publik.</div></div>
+    </div>
+    <div class="form-actions"><span class="hint">Dengan mengirim, Anda menyetujui aspirasi diproses oleh pihak sekolah yang berwenang.</span><button class="btn primary" type="submit">Kirim aspirasi →</button></div>
+   </form>
+   <div id="submitResult" class="track-box hidden" aria-live="polite"></div>
+  </div>
+ </section>
+ <section id="track" class="hidden">
+  <div class="section-head"><div><h2>Lacak aspirasi</h2><p>Masukkan kode privat yang didapat saat mengirim aspirasi.</p></div></div>
+  <div class="panel"><form id="trackForm"><div class="field"><label for="trackingCode">Kode pelacakan</label><input id="trackingCode" required placeholder="Contoh: A13-7K4M2Q" maxlength="20"></div><div class="form-actions"><span class="hint">Simpan kode Anda. Jangan bagikan kepada orang lain.</span><button class="btn primary" type="submit">Lacak status</button></div></form><div id="trackResult"></div></div>
+ </section>
+ <section id="admin" class="hidden">
+  <div class="section-head"><div><h2>Panel admin</h2><p>Kelola aspirasi, pembaruan status, dan ekspor data.</p></div><button class="btn" id="logoutBtn">Keluar admin</button></div>
+  <div class="notice"><b>Mode demo:</b> akun admin dan penyimpanan di sini hanya simulasi pada browser ini. Jangan gunakan data pribadi atau aspirasi sensitif nyata sebelum sistem dilengkapi backend aman, autentikasi server, dan pengaturan hak akses.</div>
+  <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><div class="stat-top">Total masuk</div><strong id="adminTotal">0</strong></div><div class="stat"><div class="stat-top">Dalam proses</div><strong id="adminProcess">0</strong></div><div class="stat"><div class="stat-top">Selesai</div><strong id="adminDone">0</strong></div></div>
+  <div class="panel"><div class="section-head"><div><h3>Daftar aspirasi</h3><p class="panel-sub" style="margin:5px 0 0">Detail hanya tersedia dalam panel admin demo.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" id="exportBtn">↓ Ekspor CSV</button><button class="btn small" id="shareAdminBtn">Salin tautan demo</button></div></div>
+   <div class="filters"><input id="adminSearch" placeholder="Cari kode / nama..." aria-label="Cari aspirasi"><select id="divisionFilter"><option value="">Semua divisi</option></select><select id="statusFilter"><option value="">Semua status</option><option value="Baru masuk">Baru masuk</option><option value="Dalam proses">Dalam proses</option><option value="Selesai">Selesai</option></select></div>
+   <div class="table-wrap"><table><thead><tr><th>Kode / tanggal</th><th>Pengirim</th><th>Divisi</th><th>Aspirasi</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="adminRows"></tbody></table><div id="adminEmpty" class="empty hidden">Belum ada aspirasi yang cocok.</div></div>
+  </div>
+  <div class="panel"><h3>Bagikan Aspira 13</h3><p class="panel-sub">Gunakan tautan/QR untuk sosialisasi setelah aplikasi diterbitkan di alamat resmi sekolah.</p><div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><div id="qrPlaceholder" style="width:112px;height:112px;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;text-align:center;padding:8px;font-size:11px;color:var(--text-muted)">QR akan dibuat setelah URL resmi tersedia</div><div style="flex:1;min-width:220px"><p class="note">Alamat publik aplikasi belum ditetapkan. Setelah deployment, buat QR dari URL resmi dan pastikan tautan tidak membuka data aspirasi privat.</p><button class="btn" id="copyLinkBtn">Salin alamat halaman ini</button></div></div></div>
+ </section>
+</main>
+<footer><span>© Aspira 13 · SMKN 13 Bandung</span><span>Rancangan prototipe untuk pengembangan layanan aspirasi sekolah</span></footer>
+</div>
+<div id="modalRoot"></div><div id="toastRoot"></div>
+<script>
+const divisions=['Kurikulum','Kesiswaan','Hubin / Humas','Sarana dan Prasarana','Tenaga Kependidikan / Tata Usaha','Bimbingan Konseling (BK)','Manajemen / Pimpinan Sekolah','Lainnya / Belum tahu'];
+const demoByDivision=[22,28,17,25,12,9,8,7];
+let aspirations=[];
+let adminLoggedIn=false;
+let activeTrack=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const code=()=> 'A13-'+Math.random().toString(36).slice(2,8).toUpperCase();
+const dateNow=()=>new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+function showToast(msg){$('toastRoot').innerHTML='<div class="toast">'+esc(msg)+'</div>';setTimeout(()=>{$('toastRoot').innerHTML=''},3000)}
+function goTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['dashboard','submit','track','admin'].forEach(id=>$(id).classList.toggle('hidden',id!==tab));if(tab==='admin')renderAdmin();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.tab)));
+$('startBtn').onclick=()=>goTab('submit');
+$('shareBtn').onclick=()=>{if(navigator.share)navigator.share({title:'Aspira 13 — SMKN 13 Bandung',text:'Sampaikan aspirasi untuk SMKN 13 Bandung',url:location.href}).catch(()=>{});else copyPageLink()};
+function copyPageLink(){if(navigator.clipboard&&location.protocol!=='file:')navigator.clipboard.writeText(location.href).then(()=>showToast('Alamat halaman disalin.')).catch(()=>showToast('Salin alamat dari bilah alamat browser.'));else showToast('Salin alamat dari bilah alamat browser.')}
+$('copyLinkBtn').onclick=copyPageLink;$('shareAdminBtn').onclick=copyPageLink;
+$('senderType').addEventListener('change',()=>{
+ const v=$('senderType').value;
+ $('classField').classList.toggle('hidden',v!=='Siswa');$('senderClass').required=v==='Siswa';
+ $('positionField').classList.toggle('hidden',!['Guru','Tenaga Kependidikan (TU)'].includes(v));$('senderPosition').required=['Guru','Tenaga Kependidikan (TU)'].includes(v);
+ $('childNameField').classList.toggle('hidden',v!=='Orang tua / Wali');$('childName').required=v==='Orang tua / Wali';
+ $('childClassField').classList.toggle('hidden',v!=='Orang tua / Wali');$('childClass').required=v==='Orang tua / Wali';
+});
+function statusClass(s){return s==='Selesai'?'done':s==='Dalam proses'?'process':'new'}
+function renderDashboard(){
+ const total=aspirations.length,done=aspirations.filter(a=>a.status==='Selesai').length,proc=aspirations.filter(a=>a.status==='Dalam proses').length,nw=total-done-proc;
+ $('totalStat').textContent=128+total;$('processStat').textContent=37+proc;$('doneStat').textContent=76+done;$('newStat').textContent=15+nw;
+ $('ringTotal').textContent=128+total;$('legendDone').textContent=76+done;$('legendProcess').textContent=37+proc;$('legendNew').textContent=15+nw;
+ const sums=demoByDivision.map((n,i)=>n+aspirations.filter(a=>a.division===divisions[i]|| (i===2&&a.division==='Hubin / Humas')).length);
+ $('divisionBars').innerHTML=divisions.map((d,i)=>'<div class="bar-row"><span>'+esc(d)+'</span><div class="bar-track"><div class="bar-fill" style="width:'+Math.max(5,sums[i]/Math.max(...sums)*100)+'%"></div></div><b>'+sums[i]+'</b></div>').join('');
+}
+function renderAdmin(){
+ const rows=aspirations.filter(a=>(!$('divisionFilter').value||a.division===$('divisionFilter').value)&&(! $('statusFilter').value||a.status===$('statusFilter').value)&&((a.code+' '+a.name+' '+a.details).toLowerCase().includes($('adminSearch').value.toLowerCase())));
+ $('adminTotal').textContent=aspirations.length;$('adminProcess').textContent=aspirations.filter(a=>a.status==='Dalam proses').length;$('adminDone').textContent=aspirations.filter(a=>a.status==='Selesai').length;
+ $('adminRows').innerHTML=rows.map(a=>'<tr><td><b>'+esc(a.code)+'</b><br><span class="muted">'+esc(a.date)+'</span></td><td>'+esc(a.name)+'<br><span class="muted">'+esc(a.type)+(a.class?' · '+esc(a.class):'')+'</span></td><td>'+esc(a.division)+'</td><td><b>'+esc(a.topic)+'</b><br>'+esc(a.details.slice(0,100))+(a.details.length>100?'…':'')+'<br><span class="muted">Saran: '+esc(a.solution||'—')+'</span></td><td><select aria-label="Status '+esc(a.code)+'" onchange="updateStatus(\''+a.code+'\',this.value)"><option '+(a.status==='Baru masuk'?'selected':'')+'>Baru masuk</option><option '+(a.status==='Dalam proses'?'selected':'')+'>Dalam proses</option><option '+(a.status==='Selesai'?'selected':'')+'>Selesai</option></select><br><textarea style="margin-top:6px;width:145px;min-height:50px;border:1px solid var(--line);border-radius:7px;padding:6px;background:var(--site-background);color:var(--site-on-background)" placeholder="Catatan status" onchange="updateNote(\'${a.code}\',this.value)">'+esc(a.note||'')+'</textarea></td><td><button class="btn small" onclick="viewAspirasi(\'${a.code}\')">Detail</button></td></tr>').join('');
+ $('adminEmpty').classList.toggle('hidden',rows.length>0);
+}
+window.updateStatus=(c,s)=>{let a=aspirations.find(x=>x.code===c);if(a){a.status=s;a.updated=dateNow();renderAdmin();renderDashboard();showToast('Status diperbarui di demo.')}};
+window.updateNote=(c,n)=>{let a=aspirations.find(x=>x.code===c);if(a){a.note=n;a.updated=dateNow()}};
+window.viewAspirasi=c=>{let a=aspirations.find(x=>x.code===c);if(!a)return;showModal('<h3>Detail aspirasi</h3><p><b>'+esc(a.code)+'</b> · '+esc(a.date)+'</p><p><b>Pengirim:</b> '+esc(a.name)+' ('+esc(a.type)+')</p><p><b>Tujuan:</b> '+esc(a.division)+' · '+esc(a.topic)+'</p><p><b>Aspirasi:</b><br>'+esc(a.details)+'</p><p><b>Saran solusi:</b><br>'+esc(a.solution||'Tidak diisi')+'</p><p><b>Catatan tindak lanjut:</b><br>'+esc(a.note||'Belum ada catatan')+'</p><button class="btn primary" onclick="closeModal()">Tutup</button>')};
+function showModal(inner){$('modalRoot').innerHTML='<div class="modal-backdrop" id="backdrop"><div class="modal">'+inner+'</div></div>'; $('backdrop').addEventListener('click',e=>{if(e.target.id==='backdrop')closeModal()})}
+window.closeModal=()=>{$('modalRoot').innerHTML=''};
+$('adminBtn').onclick=()=>{if(adminLoggedIn){goTab('admin');return}showModal('<h3>Masuk admin</h3><p>Masuk ke panel pengelolaan aspirasi. Kredensial berikut hanya untuk demonstrasi prototipe.</p><div class="field"><label for="adminUser">Nama pengguna demo</label><input id="adminUser" autocomplete="username" value="admin"></div><div class="field"><label for="adminPass">Kata sandi demo</label><input id="adminPass" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi demo"></div><p class="hint">Demo lokal: kata sandi <b>aspira13-demo</b>. Ini bukan autentikasi yang aman untuk penggunaan nyata.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="closeModal()">Batal</button><button class="btn primary" id="loginSubmit">Masuk</button></div>');$('loginSubmit').onclick=()=>{if($('adminUser').value==='admin'&&$('adminPass').value==='aspira13-demo'){adminLoggedIn=true;$('adminTab').classList.remove('hidden');closeModal();goTab('admin');showToast('Mode admin demo aktif.')}else showToast('Kredensial demo tidak cocok.')}}
+$('logoutBtn').onclick=()=>{adminLoggedIn=false;$('adminTab').classList.add('hidden');goTab('dashboard');showToast('Anda keluar dari panel demo.')};
+$('divisionFilter').innerHTML='<option value="">Semua divisi</option>'+divisions.map(d=>'<option>'+esc(d)+'</option>').join('');
+$('adminSearch').oninput=renderAdmin;$('divisionFilter').onchange=renderAdmin;$('statusFilter').onchange=renderAdmin;
+$('aspirationForm').addEventListener('submit',e=>{
+ e.preventDefault();const type=$('senderType').value;
+ const item={code:code(),date:dateNow(),updated:dateNow(),name:$('senderName').value.trim(),type,class:type==='Siswa'? $('senderClass').value.trim():type==='Orang tua / Wali'?$('childClass').value.trim():'',child:type==='Orang tua / Wali'?$ ('childName').value.trim():'',position:$('senderPosition').value.trim(),division:$('division').value,topic:$('topic').value,details:$('details').value.trim(),solution:$('solution').value.trim(),contact:$('contact').value.trim(),status:'Baru masuk',note:''};
+ aspirations.unshift(item);activeTrack=item.code;
+ $('submitResult').classList.remove('hidden');$('submitResult').innerHTML='<h4>✓ Aspirasi tercatat pada demo</h4><p>Simpan kode ini untuk melacak status. Kode hanya ditampilkan pada pengiriman ini.</p><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0"><strong style="font-size:22px;letter-spacing:1px">'+esc(item.code)+'</strong><button class="btn small" type="button" id="copyCode">Salin kode</button></div><div class="steps"><span class="step done"></span><span class="step"></span><span class="step"></span></div><p style="margin-top:10px">Status awal: <b>Baru masuk</b></p><button class="btn primary" type="button" id="goTrackCode">Lacak aspirasi →</button>';
+ $('copyCode').onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(item.code).then(()=>showToast('Kode disalin.'));else showToast('Kode Anda: '+item.code)};
+ $('goTrackCode').onclick=()=>{$('trackingCode').value=item.code;goTab('track');renderTrack(item.code)};
+ $('aspirationForm').reset();$('senderType').dispatchEvent(new Event('change'));renderDashboard();showToast('Aspirasi demo berhasil dicatat.');
+});
+function renderTrack(c){
+ const a=aspirations.find(x=>x.code.toUpperCase()===c.trim().toUpperCase());
+ if(!a){$('trackResult').innerHTML='<div class="track-box"><p>Kode tidak ditemukan pada data demo di browser ini. Periksa kembali kode Anda.</p></div>';return}
+ const idx=a.status==='Selesai'?3:a.status==='Dalam proses'?2:1;
+ $('trackResult').innerHTML='<div class="track-box"><span class="pill">Kode '+esc(a.code)+'</span><h3 style="margin-top:12px">'+esc(a.topic)+'</h3><p>Tujuan: '+esc(a.division)+' · Dikirim '+esc(a.date)+'</p><div style="display:flex;gap:6px;margin:17px 0 8px"><span class="step '+(idx>=1?'done':'')+'"></span><span class="step '+(idx>=2?'done':'')+'"></span><span class="step '+(idx>=3?'done':'')+'"></span></div><div style="display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--text-muted)"><span>Diterima</span><span>Dalam proses</span><span>Selesai</span></div><p style="margin-top:14px"><b>Status saat ini:</b> <span class="status '+statusClass(a.status)+'">'+esc(a.status)+'</span></p><p><b>Catatan tindak lanjut:</b> '+esc(a.note||'Belum ada catatan tindak lanjut.')+'</p><p class="hint">Detail lengkap aspirasi tidak ditampilkan di halaman pelacakan. Catatan status terakhir: '+esc(a.updated||a.date)+'</p></div>';
+}
+$('trackForm').onsubmit=e=>{e.preventDefault();renderTrack($('trackingCode').value)};
+$('exportBtn').onclick=()=>{
+ if(!aspirations.length){showToast('Belum ada data aspirasi pada demo untuk diekspor.');return}
+ const headers=['Kode','Tanggal','Nama','Kategori pengirim','Kelas siswa/anak','Nama anak','Jabatan','Divisi','Topik','Aspirasi','Saran solusi','Kontak','Status','Catatan tindak lanjut','Pembaruan'];
+ const csv=[headers,...aspirations.map(a=>[a.code,a.date,a.name,a.type,a.class,a.child,a.position,a.division,a.topic,a.details,a.solution,a.contact,a.status,a.note,a.updated])].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='aspira13-'+new Date().toISOString().slice(0,10)+'.csv';link.click();URL.revokeObjectURL(url);showToast('CSV demo dibuat.');
+};
+renderDashboard();
+</script>
+</body>
+</html>
